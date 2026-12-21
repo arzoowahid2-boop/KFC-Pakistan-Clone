@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KFC Pakistan | Merchandise</title>
+  <link href="./dist/output.css" rel="stylesheet" />
+</head>
+<body class="bg-zinc-100 font-sans text-zinc-900 antialiased">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-40 border-b border-zinc-200 bg-white">
+    <div class="mx-auto flex max-w-[1400px] items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="index.html" aria-label="Home" class="text-xl font-black">☰</a>
+        <a href="index.html" class="text-3xl font-black tracking-tight text-red-600">KFC</a>
+        <nav class="hidden items-center gap-5 text-xs font-black uppercase tracking-wider sm:flex">
+          <a href="merch.html" class="border-b-2 border-red-600 pb-1 text-zinc-900">Merchandise</a>
+          <a href="#faqs" class="text-zinc-700 hover:text-red-600">FAQs</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a
+          href="reorder.html"
+          class="relative flex h-9 w-9 items-center justify-center rounded bg-red-600 text-sm font-black text-white"
+          title="Bucket"
+        >
+          🛍
+          <span id="headerBucketCount" class="ml-0.5 text-[11px]">0</span>
+        </a>
+        <button
+          type="button"
+          data-open-login
+          class="rounded bg-red-600 px-3.5 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700"
+        >
+          Login
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORY FILTER PILLS -->
+  <div class="bg-white py-3 shadow-xs">
+    <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-center gap-2 px-4">
+      <button type="button" data-filter="all" class="merch-pill rounded bg-red-600 px-3.5 py-1.5 text-xs font-extrabold text-white">
+        All
+      </button>
+      <button type="button" data-filter="hoodies" class="merch-pill rounded border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-800 hover:border-red-600">
+        Hoodies
+      </button>
+      <button type="button" data-filter="tshirts" class="merch-pill rounded border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-800 hover:border-red-600">
+        T Shirts
+      </button>
+      <button type="button" data-filter="shoes" class="merch-pill rounded border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-800 hover:border-red-600">
+        Shoes
+      </button>
+      <button type="button" data-filter="slides" class="merch-pill rounded border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-800 hover:border-red-600">
+        Slides
+      </button>
+      <button type="button" data-filter="tumblers" class="merch-pill rounded border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-bold text-zinc-800 hover:border-red-600">
+        Tumblers
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN 2-COLUMN LAYOUT -->
+  <div class="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12 lg:px-8">
+
+    <!-- LEFT PRODUCTS COLUMN -->
+    <main class="space-y-8 lg:col-span-8">
+
+      <!-- HOODIES -->
+      <section data-category="hoodies">
+        <div class="mb-4 inline-block border-b-4 border-red-600 pb-1">
+          <h1 class="text-lg font-black uppercase tracking-wide">Hoodies</h1>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/Hoodie.png" alt="Colonel's Classic Hoodie" class="h-full object-contain" />
+              </div>
+              <h2 class="truncate text-sm font-black uppercase">Colonel's Classic Hoodie</h2>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 4,500</p>
+            </div>
+            <button type="button" data-add-item data-id="hoodie-1" data-name="Colonel's Classic Hoodie" data-price="4500" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/Hoodie.png" alt="KFC Classic" class="h-full object-contain" />
+              </div>
+              <h2 class="truncate text-sm font-black uppercase">KFC Classic</h2>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 4,500</p>
+            </div>
+            <button type="button" data-add-item data-id="hoodie-2" data-name="KFC Classic" data-price="4500" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/Hoodie.png" alt="OG - KFC Hoodie" class="h-full object-contain" />
+              </div>
+              <h2 class="truncate text-sm font-black uppercase">OG - KFC Hoodie</h2>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 4,500</p>
+            </div>
+            <button type="button" data-add-item data-id="hoodie-3" data-name="OG - KFC Hoodie" data-price="4500" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- T SHIRTS -->
+      <section data-category="tshirts">
+        <div class="mb-4 inline-block border-b-4 border-red-600 pb-1">
+          <h2 class="text-lg font-black uppercase tracking-wide">T Shirts</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/colonel%20classic%20tee.png" alt="Colonel's Classic Tee" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Colonel's Classic Tee</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 2,900</p>
+            </div>
+            <button type="button" data-add-item data-id="tee-1" data-name="Colonel's Classic Tee" data-price="2900" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SHOES -->
+      <section data-category="shoes">
+        <div class="mb-4 inline-block border-b-4 border-red-600 pb-1">
+          <h2 class="text-lg font-black uppercase tracking-wide">Shoes</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/shoes.png" alt="Colonel's Runner - Her" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Colonel's Runner - Her</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 5,200</p>
+            </div>
+            <button type="button" data-add-item data-id="shoe-1" data-name="Colonel's Runner - Her" data-price="5200" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/shoes.png" alt="Colonel's Runner - His" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Colonel's Runner - His</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 5,200</p>
+            </div>
+            <button type="button" data-add-item data-id="shoe-2" data-name="Colonel's Runner - His" data-price="5200" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- SLIDES -->
+      <section data-category="slides">
+        <div class="mb-4 inline-block border-b-4 border-red-600 pb-1">
+          <h2 class="text-lg font-black uppercase tracking-wide">Slides</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/Slides.png" alt="Slides" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Slides</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 2,200</p>
+            </div>
+            <button type="button" data-add-item data-id="slide-1" data-name="Slides" data-price="2200" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- TUMBLERS -->
+      <section data-category="tumblers">
+        <div class="mb-4 inline-block border-b-4 border-red-600 pb-1">
+          <h2 class="text-lg font-black uppercase tracking-wide">Tumblers</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/Colonel'sSipper.png" alt="Colonel's Sipper" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Colonel's Sipper</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 2,900</p>
+            </div>
+            <button type="button" data-add-item data-id="tumbler-1" data-name="Colonel's Sipper" data-price="2900" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+
+          <article class="flex flex-col justify-between rounded-lg border border-zinc-200 bg-white p-4 shadow-xs">
+            <div>
+              <div class="flex justify-end">
+                <button type="button" aria-label="Favorite" class="fav-btn text-lg text-red-600">♡</button>
+              </div>
+              <div class="my-2 flex h-44 items-center justify-center overflow-hidden">
+                <img src="./assets/images/kentuckyFlask.png" alt="Kentucky Flask" class="h-full object-contain" />
+              </div>
+              <h3 class="truncate text-sm font-black uppercase">Kentucky Flask</h3>
+              <p class="mt-0.5 text-sm font-black text-zinc-900">Rs 4,500</p>
+            </div>
+            <button type="button" data-add-item data-id="tumbler-2" data-name="Kentucky Flask" data-price="4500" class="mt-4 w-full rounded bg-red-600 py-2 text-xs font-black uppercase tracking-wider text-white transition hover:bg-red-700">
+              + Add to Bucket
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQS -->
+      <section id="faqs" class="rounded-lg border border-zinc-200 bg-white p-5 shadow-xs">
+        <h2 class="text-base font-black uppercase">FAQs</h2>
+        <p class="mt-2 text-sm text-zinc-600">
+          Merchandise orders bucket mein add ho kar checkout ke zariye process kiye jatay hain. Size exchange policy delivery ke waqt apply hoti hai.
+        </p>
+      </section>
+    </main>
+
+    <!-- RIGHT ORDER DETAILS SIDEBAR -->
+    <aside class="rounded-lg border border-zinc-200 bg-white shadow-xs lg:sticky lg:top-20 lg:col-span-4">
+      <div class="flex items-center justify-between border-b-2 border-red-600 px-4 py-3">
+        <h2 class="text-sm font-black">Order Details</h2>
+        <div class="flex gap-1">
+          <span class="h-3 w-3 bg-red-600"></span>
+          <span class="h-3 w-3 bg-red-600"></span>
+          <span class="h-3 w-3 bg-red-600"></span>
+        </div>
+      </div>
+
+      <div id="bucketEmptyState" class="px-6 py-10 text-center">
+        <div class="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-xl border-2 border-zinc-900 text-xs font-black uppercase text-red-600">
+          KFC
+        </div>
+        <p class="text-xs font-extrabold text-zinc-900">
+          You haven't added any items in bucket yet
+        </p>
+      </div>
+
+      <ul id="bucketItemsList" class="hidden divide-y divide-zinc-200 px-4 py-2 text-sm"></ul>
+
+      <div class="flex items-center justify-between rounded-b-lg bg-red-600 px-4 py-3 text-xs font-black uppercase text-white">
+        <span id="bucketSummary">0 ITEM | Rs 0</span>
+        <a href="reorder.html" class="flex items-center gap-1 hover:underline">
+          <span>View Bucket</span>
+          <span>&rsaquo;</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LOGIN MODAL CONTAINER -->
+  <div id="loginModalContainer"></div>
+
+  <script src="./js/merch.js" defer></script>
+  <script src="./js/login-modal.js" defer></script>
+</body>
+</html>

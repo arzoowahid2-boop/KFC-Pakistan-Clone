@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFC Pakistan | Checkout</title>
+
+  <link href="./dist/output.css" rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="bg-zinc-100 text-zinc-900 font-sans">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b">
+    <div class="max-w-7xl mx-auto px-5 py-4 flex justify-between items-center">
+
+      <a href="index.html" class="text-3xl font-black italic">KFC</a>
+
+      <nav class="flex items-center gap-5 sm:gap-8 text-xs font-black">
+
+        <a href="index.html" class="flex flex-col items-center gap-1 hover:text-red-600">
+          <i class="fa-solid fa-house text-lg"></i>
+          HOME
+        </a>
+
+        <a href="menu.html" class="flex flex-col items-center gap-1 hover:text-red-600">
+          <i class="fa-solid fa-utensils text-lg"></i>
+          MENU
+        </a>
+
+        <a href="bucket.html" class="relative flex flex-col items-center gap-1 hover:text-red-600">
+          <i class="fa-solid fa-bucket text-lg"></i>
+          BUCKET
+          <span id="headerCartCount"
+            class="absolute -top-3 -right-3 bg-red-600 text-white rounded-full px-2 py-1 text-xs">0</span>
+        </a>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <div class="max-w-7xl mx-auto px-5 py-5 text-xs text-gray-500 font-bold">
+    <a href="index.html">HOME</a>
+    <span class="mx-2">/</span>
+    <a href="bucket.html">BUCKET</a>
+    <span class="mx-2">/</span>
+    <span class="text-red-600">CHECKOUT</span>
+  </div>
+
+  <main class="max-w-4xl mx-auto px-5 pb-12">
+
+    <!-- PROGRESS -->
+    <div class="bg-white rounded-lg p-5 mb-6 flex items-center justify-center gap-4">
+
+      <div class="text-center">
+        <div class="w-9 h-9 rounded-full bg-red-600 text-white flex items-center justify-center mx-auto font-black">
+          1
+        </div>
+        <p class="text-xs font-black mt-2 text-red-600">YOUR DETAILS</p>
+      </div>
+
+      <div class="w-20 h-1 bg-gray-200 rounded"></div>
+
+      <div class="text-center">
+        <div class="w-9 h-9 rounded-full bg-gray-200 text-gray-500 flex items-center justify-center mx-auto font-black">
+          2
+        </div>
+        <p class="text-xs font-black mt-2 text-gray-400">REVIEW ORDER</p>
+      </div>
+
+    </div>
+
+    <!-- STEP 1 FORM -->
+    <section class="bg-white rounded-lg shadow-sm p-6 sm:p-8">
+
+      <h1 class="text-2xl font-black mb-2">YOUR DETAILS</h1>
+      <p class="text-sm text-gray-500 mb-7">
+        Please enter your information to continue.
+      </p>
+
+      <form id="customerDetailsForm">
+
+        <h2 class="font-black text-sm mb-4">PERSONAL INFORMATION</h2>
+
+        <div class="grid sm:grid-cols-2 gap-5">
+
+          <div>
+            <label class="block text-xs font-bold mb-2">FULL NAME *</label>
+            <input id="customerName" type="text" required
+              placeholder="Enter your full name"
+              class="w-full border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-red-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-2">PHONE NUMBER *</label>
+            <input id="customerPhone" type="tel" required
+              maxlength="11" pattern="03[0-9]{9}"
+              placeholder="03XXXXXXXXX"
+              class="w-full border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-red-600">
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold mb-2">EMAIL ADDRESS</label>
+            <input id="customerEmail" type="email"
+              placeholder="Enter your email address"
+              class="w-full border border-gray-300 rounded px-4 py-3 text-sm outline-none focus:border-red-600">
+          </div>
+
+        </div>
+
+        <hr class="my-7">
+
+        <h2 class="font-black text-sm mb-4">ORDER TYPE</h2>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+
+          <label class="border-2 border-red-600 rounded-lg p-4 cursor-pointer">
+            <input type="radio" name="orderType" value="Delivery" checked>
+            <span class="font-black ml-2">DELIVERY</span>
+            <p class="text-xs text-gray-500 mt-2">Deliver to my address</p>
+          </label>
+
+          <label class="border-2 border-gray-200 rounded-lg p-4 cursor-pointer">
+            <input type="radio" name="orderType" value="Pickup">
+            <span class="font-black ml-2">PICKUP</span>
+            <p class="text-xs text-gray-500 mt-2">I'll collect my order</p>
+          </label>
+
+        </div>
+
+        <!-- DELIVERY ADDRESS -->
+        <div id="addressSection" class="mt-7">
+
+          <h2 class="font-black text-sm mb-4">DELIVERY ADDRESS</h2>
+
+          <div class="space-y-4">
+
+            <div>
+              <label class="block text-xs font-bold mb-2">CITY *</label>
+              <select id="city" required
+                class="w-full border border-gray-300 rounded px-4 py-3 text-sm bg-white">
+                <option value="">Select City</option>
+                <option>Islamabad</option>
+                <option>Rawalpindi</option>
+                <option>Lahore</option>
+                <option>Karachi</option>
+                <option>Peshawar</option>
+                <option>Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-2">COMPLETE ADDRESS *</label>
+              <textarea id="address" required rows="3"
+                placeholder="House number, street, area..."
+                class="w-full border border-gray-300 rounded px-4 py-3 text-sm"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-2">NEARBY LANDMARK</label>
+              <input id="landmark" type="text"
+                placeholder="Nearby school, market etc."
+                class="w-full border border-gray-300 rounded px-4 py-3 text-sm">
+            </div>
+
+          </div>
+        </div>
+
+        <hr class="my-7">
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+
+          <a href="bucket.html"
+            class="text-center border-2 border-black px-6 py-3 rounded font-black text-sm hover:bg-gray-100">
+            BACK TO BUCKET
+          </a>
+
+          <button type="submit"
+            class="bg-red-600 text-white px-8 py-3 rounded font-black text-sm hover:bg-red-700">
+            CONTINUE TO REVIEW
+            <i class="fa-solid fa-arrow-right ml-2"></i>
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+  <footer class="bg-black text-white text-center py-6">
+    <p class="font-black italic text-xl">KFC</p>
+    <p class="text-xs text-gray-400 mt-2">KFC Pakistan - Student Project Demo</p>
+  </footer>
+
+  <script src="./js/checkout.js" defer></script>
+
+</body>
+</html>

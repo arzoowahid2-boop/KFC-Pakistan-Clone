@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFC Pakistan | Your Bucket</title>
+  <link href="./dist/output.css" rel="stylesheet">
+</head>
+
+<body class="bg-zinc-100 text-zinc-900 font-sans antialiased">
+
+  <!-- HEADER -->
+  <header class="bg-white border-b border-zinc-200 px-4 lg:px-8 py-4">
+    <div class="max-w-[1400px] mx-auto flex items-center justify-between gap-3">
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="text-2xl font-black text-red-600">KFC</a>
+        <span class="text-sm font-bold text-zinc-500">| Your Bucket</span>
+      </div>
+
+      <a href="menu.html"
+        class="px-4 py-2 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold uppercase">
+        Continue Shopping
+      </a>
+
+    </div>
+  </header>
+
+
+  <!-- MAIN -->
+  <main class="max-w-[1200px] mx-auto px-4 py-8">
+
+    <div class="mb-7">
+      <h1 class="text-2xl sm:text-3xl font-black uppercase">Your Bucket</h1>
+      <p class="text-sm text-zinc-500 mt-1">Review your order before checkout.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- CART ITEMS -->
+      <section class="lg:col-span-8 bg-white rounded-xl border border-zinc-200 shadow-sm p-4 sm:p-6">
+
+        <div class="flex items-center justify-between border-b border-zinc-200 pb-4 mb-4">
+          <h2 class="font-black uppercase">Order Items</h2>
+          <span id="cartCount" class="text-xs font-bold text-zinc-500">0 Items</span>
+        </div>
+
+        <!-- EMPTY CART -->
+        <div id="emptyCart" class="py-12 text-center">
+
+          <div class="text-red-600 text-5xl font-black mb-5">KFC</div>
+
+          <h3 class="text-base font-black uppercase">
+            Nothing in your bucket yet!
+          </h3>
+
+          <p class="text-sm text-zinc-500 mt-2">
+            Looks like you haven't added anything to your bucket.
+          </p>
+
+          <a href="menu.html"
+            class="inline-block mt-6 px-7 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold uppercase">
+            Explore Menu
+          </a>
+
+        </div>
+
+        <!-- CART PRODUCTS -->
+        <div id="cartItems" class="space-y-4 hidden"></div>
+
+      </section>
+
+
+      <!-- ORDER SUMMARY -->
+      <aside class="lg:col-span-4 bg-white rounded-xl border border-zinc-200 shadow-sm overflow-hidden">
+
+        <div class="p-5 sm:p-6">
+
+          <h2 class="font-black uppercase text-base mb-5">Order Summary</h2>
+
+          <div class="space-y-4 text-sm">
+
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Subtotal</span>
+              <span id="subtotal" class="font-bold">Rs 0</span>
+            </div>
+
+            <div class="flex justify-between">
+              <span class="text-zinc-500">Delivery Charges</span>
+              <span id="delivery" class="font-bold">Rs 0</span>
+            </div>
+
+            <div class="border-t border-zinc-200 pt-4 flex justify-between">
+              <span class="font-black uppercase">Total</span>
+              <span id="total" class="font-black text-red-600 text-lg">Rs 0</span>
+            </div>
+
+          </div>
+
+          <button id="checkoutBtn"
+            class="w-full mt-7 py-3 rounded-full bg-red-600 hover:bg-red-700 text-white text-sm font-extrabold uppercase disabled:bg-zinc-300 disabled:cursor-not-allowed"
+            disabled>
+            Proceed to Checkout
+          </button>
+
+          <p class="text-xs text-zinc-400 text-center mt-3">
+            Your order total will be calculated automatically.
+          </p>
+
+        </div>
+
+      </aside>
+
+    </div>
+
+  </main>
+
+
+  <script src="./js/reorder.js"></script>
+  <!-- Login Modal Container -->
+<div id="loginModalContainer"></div>
+
+<!-- Login Modal JavaScript -->
+<script src="./js/login-modal.js"></script>
+
+</body>
+</html>

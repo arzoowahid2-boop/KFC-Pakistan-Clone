@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFC Pakistan | Review Your Order</title>
+
+    <link href="./dist/output.css" rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f4f4f4;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .kfc-red {
+            color: #e4002b;
+        }
+
+        .kfc-bg {
+            background: #e4002b;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .payment-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 15px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .payment-option:has(input:checked) {
+            border-color: #e4002b;
+            background: #fff7f8;
+        }
+
+        .place-order-btn {
+            background: #e4002b;
+            color: white;
+            font-weight: 800;
+            border-radius: 8px;
+            padding: 15px;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .place-order-btn:hover {
+            background: #bd0024;
+        }
+
+        .back-btn {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 12px 20px;
+            font-weight: 700;
+        }
+
+        .progress-step {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .step-circle {
+            height: 30px;
+            width: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e4002b;
+            color: white;
+        }
+
+        .review-item img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #f3f4f6;
+        }
+
+        @media (max-width: 640px) {
+            .section-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body class="text-gray-900">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-sm">
+        <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4">
+
+            <a href="index.html" class="flex items-center gap-2">
+                <span class="text-3xl font-black italic text-red-600">
+                    KFC
+                </span>
+            </a>
+
+            <nav class="flex items-center gap-5 text-sm font-bold">
+                <a href="index.html" class="hover:text-red-600">
+                    HOME
+                </a>
+
+                <a href="menu.html" class="hover:text-red-600">
+                    MENU
+                </a>
+
+                <a href="bucket.html" class="hover:text-red-600">
+                    <i class="fa-solid fa-bucket text-lg"></i>
+                    BUCKET
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 py-8">
+
+        <!-- PAGE TITLE -->
+        <div class="mb-7">
+            <h1 class="text-3xl font-black">
+                REVIEW YOUR ORDER
+            </h1>
+
+            <p class="mt-2 text-sm text-gray-500">
+                Please check your details and order before placing it.
+            </p>
+        </div>
+
+        <!-- CHECKOUT PROGRESS -->
+        <div class="mb-8 flex flex-wrap items-center gap-5">
+
+            <div class="progress-step">
+                <span class="step-circle">
+                    <i class="fa-solid fa-check"></i>
+                </span>
+                <span class="text-green-700">YOUR DETAILS</span>
+            </div>
+
+            <div class="h-px w-12 bg-red-600"></div>
+
+            <div class="progress-step">
+                <span class="step-circle">2</span>
+                <span class="kfc-red">REVIEW ORDER</span>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+
+            <!-- LEFT CONTENT -->
+            <div class="space-y-6 lg:col-span-2">
+
+                <!-- CUSTOMER DETAILS -->
+                <section class="section-card">
+
+                    <div class="mb-5 flex items-center justify-between">
+                        <h2 class="text-lg font-black">
+                            <i class="fa-solid fa-user mr-2 kfc-red"></i>
+                            CUSTOMER DETAILS
+                        </h2>
+
+                        <a href="checkout.html"
+                            class="text-sm font-bold kfc-red hover:underline">
+                            EDIT
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400">
+                                FULL NAME
+                            </p>
+                            <p id="reviewCustomerName"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400">
+                                PHONE NUMBER
+                            </p>
+                            <p id="reviewCustomerPhone"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400">
+                                EMAIL ADDRESS
+                            </p>
+                            <p id="reviewCustomerEmail"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div>
+                            <p class="text-xs font-bold text-gray-400">
+                                ORDER TYPE
+                            </p>
+                            <p id="reviewOrderType"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div id="reviewAddressSection"
+                            class="hidden sm:col-span-2">
+
+                            <p class="text-xs font-bold text-gray-400">
+                                DELIVERY ADDRESS
+                            </p>
+
+                            <p id="reviewAddress"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div id="reviewLandmarkSection"
+                            class="hidden sm:col-span-2">
+
+                            <p class="text-xs font-bold text-gray-400">
+                                LANDMARK
+                            </p>
+
+                            <p id="reviewLandmark"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+
+                        <div id="reviewAlternatePhoneSection"
+                            class="hidden sm:col-span-2">
+
+                            <p class="text-xs font-bold text-gray-400">
+                                ALTERNATE PHONE
+                            </p>
+
+                            <p id="reviewAlternatePhone"
+                                class="mt-1 font-bold">-</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ORDER ITEMS -->
+                <section class="section-card">
+
+                    <div class="mb-5 flex items-center justify-between">
+                        <h2 class="text-lg font-black">
+                            <i class="fa-solid fa-basket-shopping mr-2 kfc-red"></i>
+                            YOUR ORDER
+                        </h2>
+
+                        <a href="bucket.html"
+                            class="text-sm font-bold kfc-red hover:underline">
+                            EDIT BUCKET
+                        </a>
+                    </div>
+
+                    <div id="reviewItems" class="space-y-5">
+                        <!-- Items will be added by JavaScript -->
+                    </div>
+
+                    <div class="mt-5 border-t pt-4">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-500">Total Items</span>
+                            <strong id="reviewItemCount">0</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SPECIAL INSTRUCTIONS -->
+                <section id="reviewInstructionsSection"
+                    class="section-card hidden">
+
+                    <h2 class="mb-3 text-lg font-black">
+                        <i class="fa-solid fa-note-sticky mr-2 kfc-red"></i>
+                        SPECIAL INSTRUCTIONS
+                    </h2>
+
+                    <p id="reviewInstructions"
+                        class="text-sm leading-6 text-gray-600"></p>
+                </section>
+
+                <!-- PAYMENT METHOD -->
+                <section class="section-card">
+
+                    <h2 class="mb-4 text-lg font-black">
+                        <i class="fa-solid fa-credit-card mr-2 kfc-red"></i>
+                        PAYMENT METHOD
+                    </h2>
+
+                    <div class="space-y-3">
+
+                        <label class="payment-option flex items-center gap-4">
+
+                            <input type="radio"
+                                name="paymentMethod"
+                                value="Cash on Delivery"
+                                checked
+                                class="h-4 w-4 accent-red-600">
+
+                            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
+                                <i class="fa-solid fa-money-bill-wave text-xl text-green-700"></i>
+                            </span>
+
+                            <span class="flex-1">
+                                <span class="block font-bold">
+                                    Cash on Delivery
+                                </span>
+
+                                <span class="text-xs text-gray-500">
+                                    Pay when your order arrives.
+                                </span>
+                            </span>
+                        </label>
+
+                        <label class="payment-option flex items-center gap-4">
+
+                            <input type="radio"
+                                name="paymentMethod"
+                                value="Online Payment (Demo)"
+                                class="h-4 w-4 accent-red-600">
+
+                            <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100">
+                                <i class="fa-solid fa-mobile-screen-button text-xl text-blue-700"></i>
+                            </span>
+
+                            <span class="flex-1">
+                                <span class="block font-bold">
+                                    Online Payment
+                                </span>
+
+                                <span class="text-xs text-gray-500">
+                                    Demo option for this student project.
+                                </span>
+                            </span>
+                        </label>
+
+                    </div>
+
+                    <p class="mt-4 text-xs leading-5 text-gray-500">
+                        Online Payment is a demonstration option only.
+                        No real payment or bank transaction will take place.
+                    </p>
+                </section>
+
+            </div>
+
+            <!-- RIGHT ORDER SUMMARY -->
+            <aside class="lg:col-span-1">
+
+                <div class="section-card sticky top-5">
+
+                    <h2 class="mb-5 text-xl font-black">
+                        ORDER SUMMARY
+                    </h2>
+
+                    <div class="space-y-4 border-b pb-5 text-sm">
+
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Subtotal</span>
+                            <strong id="reviewSubtotal">Rs. 0</strong>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Delivery Charges</span>
+                            <strong id="reviewDelivery">Rs. 0</strong>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span class="text-gray-500">Donation</span>
+                            <strong id="reviewDonation">Rs. 0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="flex justify-between py-5">
+                        <span class="font-black">GRAND TOTAL</span>
+
+                        <strong id="reviewGrandTotal"
+                            class="text-xl font-black kfc-red">
+                            Rs. 0
+                        </strong>
+                    </div>
+
+                    <button type="button"
+                        id="placeOrderBtn"
+                        class="place-order-btn">
+
+                        PLACE ORDER
+                        <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+
+                    <p class="mt-4 text-center text-xs leading-5 text-gray-500">
+                        By placing your order, you confirm that
+                        your details and order information are correct.
+                    </p>
+
+                    <a href="bucket.html"
+                        class="back-btn mt-4 block text-center">
+                        <i class="fa-solid fa-arrow-left mr-2"></i>
+                        BACK TO BUCKET
+                    </a>
+
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <footer class="mt-10 bg-black px-4 py-6 text-center text-xs text-gray-400">
+        KFC Pakistan | Student Project Demonstration
+    </footer>
+
+    <script src="./js/checkout-review.js" defer></script>
+
+</body>
+</html>

@@ -1,0 +1,718 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KFC Pakistan | Home</title>
+
+  <link href="./dist/output.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #f4f5f7;
+      color: #111;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+
+    .kfc-red { background: #e4002b; }
+    .kfc-text { color: #e4002b; }
+
+    .page-wrap { width: 100%; }
+    .section-title {
+      font-size: clamp(13px,1.4vw,18px);
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: -.35px;
+    }
+    .section-title:before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 15px;
+      background: #e4002b;
+      margin-right: 7px;
+      vertical-align: -2px;
+    }
+
+    /* Promotional cards */
+    .story-card {
+      flex: 0 0 auto;
+      width: clamp(74px,10vw,116px);
+      height: clamp(100px,14vw,150px);
+      border-radius: 11px;
+      overflow: hidden;
+      position: relative;
+      background: #222;
+    }
+    .story-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s ease;
+    }
+    .story-card:hover img { transform: scale(1.04); }
+    .story-card:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg,transparent 45%,rgba(0,0,0,.6));
+    }
+    .story-card span {
+      position: absolute;
+      z-index: 1;
+      left: 5px;
+      right: 5px;
+      bottom: 7px;
+      color: white;
+      font-size: clamp(8px,1vw,11px);
+      font-weight: 900;
+      text-align: center;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    /* Round Explore Menu images */
+    .category-circle {
+      width: 70px;
+      height: 70px;
+      margin: auto;
+      border-radius: 50%;
+      overflow: hidden;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .25s ease;
+    }
+    .category-circle img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border-radius: 50%;
+      object-fit: cover;
+      transition: transform .3s ease;
+    }
+    .category-item:hover .category-circle {
+      transform: scale(1.04);
+    }
+    .category-item:hover .category-circle img {
+      transform: scale(1.04);
+    }
+
+    /* Food cards */
+    .food-image { transition: transform .28s ease; }
+    .food-card:hover .food-image { transform: scale(1.045); }
+    .food-card:active { transform: scale(.985); }
+    .food-card { transition: transform .18s ease, box-shadow .2s ease; }
+    .food-card.selected {
+      outline: 2px solid #e4002b;
+      outline-offset: 1px;
+    }
+    .food-card.selected .food-image { transform: scale(1.04); }
+
+    /* Best sellers: fixed cards, manual scrolling */
+    #bestTrack {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+    }
+    #bestTrack > * {
+      flex: 0 0 155px;
+      scroll-snap-align: start;
+    }
+
+    .slider-track > * { scroll-snap-align: start; }
+
+    .promo-bg {
+      background: radial-gradient(circle at 70% 50%,#8c071e 0,#2b0009 42%,#080808 78%);
+    }
+    .mitao-bg {
+      background: linear-gradient(110deg,#070707 0%,#070707 28%,#e4002b 29%,#c90026 100%);
+    }
+    .app-stripes {
+      background: repeating-linear-gradient(78deg,#fff 0 28px,#f0f1f2 29px 49px);
+    }
+    .icon-round {
+      width: 27px;
+      height: 27px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 640px) {
+      .category-circle { width: 82px; height: 82px; }
+      #bestTrack > * { flex-basis: 185px; }
+    }
+    @media (min-width: 900px) {
+      .page-wrap { max-width: 1180px; }
+    }
+    @media (max-width: 640px) {
+      .page-wrap { padding-left: 12px; padding-right: 12px; }
+      .deal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *,*::before,*::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ORDER POPUP -->
+  <div id="orderModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/65 p-4">
+    <div class="relative w-full max-w-sm rounded-2xl bg-[#171717] p-6 text-white shadow-2xl">
+      <button id="closeModal" aria-label="Close" class="icon-round absolute right-4 top-4 bg-red-600 hover:bg-red-700">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="mb-6 text-center">
+        <h2 class="text-lg font-black">SELECT ORDER CHANNEL</h2>
+        <p class="mt-1 text-xs text-gray-400">Choose how you would like to order</p>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <button class="rounded-xl bg-red-600 px-3 py-3 text-xs font-black hover:bg-red-700" data-channel="DELIVERY">
+          <i class="fa-solid fa-motorcycle mr-2"></i>DELIVERY
+        </button>
+        <button class="rounded-xl border border-gray-600 bg-black px-3 py-3 text-xs font-black hover:bg-gray-800" data-channel="PICKUP">
+          <i class="fa-solid fa-bag-shopping mr-2"></i>PICKUP
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE MENU -->
+  <div id="sideOverlay" class="fixed inset-0 z-[80] hidden bg-black/50"></div>
+
+  <aside id="sideMenu" class="fixed inset-y-0 left-0 z-[90] w-[285px] -translate-x-full bg-white p-6 shadow-2xl transition-transform duration-300">
+    <div class="mb-7 flex items-center justify-between">
+      <span class="text-2xl font-black italic kfc-text">KFC</span>
+      <button id="closeSide" class="icon-round bg-gray-100 hover:bg-red-100">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <a href="#" data-open-login class="mb-6 inline-block rounded-lg bg-red-600 px-6 py-2 text-xs font-black text-white">LOGIN</a>
+    <nav class="space-y-5 text-sm font-bold">
+      <a href="#" class="flex items-center gap-3 hover:text-red-600"><span class="icon-round bg-red-600 text-white"><i class="fa-solid fa-location-dot"></i></span>Store Locator</a>
+      <a href="#" class="flex items-center gap-3 hover:text-red-600"><span class="icon-round bg-red-600 text-white"><i class="fa-solid fa-truck"></i></span>Track Order</a>
+      <a href="#explore" class="flex items-center gap-3 hover:text-red-600"><span class="icon-round bg-red-600 text-white"><i class="fa-solid fa-list"></i></span>Explore Menu</a>
+      <a href="merch.html" class="flex items-center gap-3 hover:text-red-600"><span class="icon-round bg-red-600 text-white"><i class="fa-solid fa-shirt"></i></span>Merch Store</a>
+    </nav>
+
+    <hr class="my-6 border-gray-200">
+
+    <div class="space-y-4 text-xs font-semibold text-gray-600">
+      <a class="block hover:text-red-600" href="#">About Us</a>
+      <a class="block hover:text-red-600" href="#">My Rewards</a>
+      <a class="block hover:text-red-600" href="merch.html">Official Merch</a>
+      <a class="block hover:text-red-600" href="#">Terms & Conditions</a>
+      <a class="block hover:text-red-600" href="#">Privacy Policy</a>
+      <a class="block hover:text-red-600" href="#">Contact Us</a>
+      <a class="block hover:text-red-600" href="#mitao">Mitao Bhook</a>
+    </div>
+  </aside>
+
+  <!-- HEADER -->
+  <header class="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm">
+    <div class="page-wrap mx-auto flex min-h-[54px] w-full flex-wrap items-center justify-between gap-x-3 gap-y-2 px-3 py-2 sm:px-4">
+
+      <!-- LOGO AND MENU -->
+      <div class="flex items-center gap-3 sm:order-1 sm:gap-5">
+        <button id="openSide" aria-label="Open menu"
+          class="icon-round shrink-0 text-gray-900 hover:bg-gray-100">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+
+        <a href="index.html"
+          class="shrink-0 text-2xl font-black italic tracking-tight kfc-text">
+          KFC
+        </a>
+      </div>
+
+      <!-- DELIVERY / PICKUP / MERCH -->
+      <div class="order-3 flex w-full flex-wrap items-center justify-center gap-2 sm:order-2 sm:ml-auto sm:w-auto sm:justify-end">
+
+        <button class="rounded-md border border-red-600 px-2.5 py-1.5 text-[9px] font-black hover:bg-red-50 sm:px-3 sm:text-[10px]"
+          data-order>
+          <i class="fa-solid fa-motorcycle mr-1 kfc-text"></i>DELIVERY
+        </button>
+
+        <button class="rounded-md border border-red-600 px-2.5 py-1.5 text-[9px] font-black hover:bg-red-50 sm:px-3 sm:text-[10px]"
+          data-order>
+          <i class="fa-solid fa-bag-shopping mr-1 kfc-text"></i>PICKUP
+        </button>
+
+        <a href="merch.html"
+          class="rounded-md border border-red-600 px-2.5 py-1.5 text-[9px] font-black hover:bg-red-50 sm:px-3 sm:text-[10px]">
+          <i class="fa-solid fa-shirt mr-1 kfc-text"></i>MERCH
+        </a>
+      </div>
+
+      <!-- BUCKET / LOGIN -->
+      <div class="flex shrink-0 items-center gap-2 sm:order-3 sm:gap-3">
+
+        <button aria-label="Bucket" type="button"
+          onclick="window.location.href='bucket.html'"
+          class="icon-round relative bg-gray-100 text-red-600 hover:bg-red-100">
+
+          <i class="fa-solid fa-bucket"></i>
+
+          <span id="cartCount"
+            class="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full border border-white bg-red-600 text-[9px] font-bold text-white">
+            0
+          </span>
+        </button>
+
+        <!-- LOGIN BUTTON -->
+        <a href="#" data-open-login
+          class="rounded-md bg-red-600 px-3 py-2 text-[9px] font-black text-white hover:bg-red-700 sm:px-4 sm:text-[10px]">
+          LOGIN
+        </a>
+
+        <!-- ACCOUNT DROPDOWN -->
+        <div id="accountWrapper" class="relative hidden">
+
+          <button id="accountTriggerBtn" type="button"
+            class="flex items-center gap-2 rounded-md bg-red-600 px-3 py-2 text-[9px] font-black text-white hover:bg-red-700 sm:px-4 sm:text-[10px]">
+
+            <span id="accountShortName">MY ACCOUNT</span>
+            <span>▾</span>
+          </button>
+
+          <div id="accountDropdown"
+            class="absolute right-0 top-full z-[100] mt-2 hidden w-72 overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl">
+
+            <div class="flex items-center justify-between bg-zinc-100 px-4 py-4">
+              <div class="min-w-0">
+                <p id="dropdownUserName"
+                  class="truncate text-sm font-black uppercase text-zinc-900">
+                  KFC MEMBER
+                </p>
+
+                <p id="dropdownUserEmail"
+                  class="truncate text-xs text-zinc-500"></p>
+              </div>
+
+              <button id="editProfileBtn" type="button"
+                class="text-xl text-red-600">✎</button>
+            </div>
+
+            <div class="divide-y divide-zinc-200 text-sm font-bold text-zinc-900">
+
+              <a href="#orders" class="block px-4 py-3 hover:bg-zinc-50">
+                📋 My Orders
+              </a>
+
+              <a href="#address" class="block px-4 py-3 hover:bg-zinc-50">
+                📍 My Address
+              </a>
+
+              <a href="#favorites" class="block px-4 py-3 hover:bg-zinc-50">
+                ☆ My Favorites
+              </a>
+
+              <button id="logoutBtn" type="button"
+                class="w-full px-4 py-3 text-left text-red-600 hover:bg-zinc-50">
+                ↪ Logout
+              </button>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="page-wrap mx-auto space-y-4 px-3 py-3 sm:px-4">
+
+    <!-- PROMOTIONAL STORIES -->
+    <section aria-label="Promotions">
+      <div id="stories" class="slider-track no-scrollbar flex gap-2 overflow-x-auto pb-1">
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=300&q=85" alt="Crispy chicken"><span>CRISPY CHICKEN</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=300&q=85" alt="Chicken meal"><span>GET PICKLED</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=300&q=85" alt="Chicken strips"><span>STRIPS & DIPS</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=300&q=85" alt="Chicken bucket"><span>VALUE BUCKET</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=300&q=85" alt="Burger"><span>BURGER TIME</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=300&q=85" alt="Burger meal"><span>DOOM MENU</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=300&q=85" alt="Fries"><span>SNACK TIME</span></a>
+        <a class="story-card" href="#deals"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=300&q=85" alt="Sharing meal"><span>SHARING</span></a>
+      </div>
+    </section>
+
+    <!-- REORDER -->
+    <section class="flex min-h-[92px] items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-sm sm:min-h-[112px] sm:px-8">
+      <div class="flex min-w-0 flex-1 items-center gap-3 sm:gap-6">
+        <img class="h-[68px] w-[105px] object-contain sm:h-[88px] sm:w-[145px]" src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=400&q=85" alt="Chicken meal">
+        <div>
+          <h2 class="text-[12px] font-black italic sm:text-base">HEY, THERE!</h2>
+          <p class="mt-1 text-[8px] font-bold sm:text-[10px]">YOUR GO-TO ORDER IS WAITING.</p>
+        </div>
+      </div>
+      <a href="reorder.html" class="shrink-0 rounded-md bg-red-600 px-4 py-2 text-[10px] font-black italic text-white shadow hover:bg-red-700 sm:px-7 sm:text-xs">REORDER</a>
+    </section>
+
+    <!-- EXPLORE MENU -->
+    <section id="explore">
+      <div class="mb-2 flex items-center justify-between">
+        <h2 class="section-title">Explore Menu</h2>
+        <a href="menu.html" class="text-[10px] font-bold hover:text-red-600">View All <i class="fa-solid fa-chevron-right ml-1 text-[8px] kfc-text"></i></a>
+      </div>
+
+      <div class="relative">
+        <button class="absolute -left-1 top-8 z-10 icon-round bg-white/90 text-red-600 shadow sm:-left-3" data-scroll="categories" data-dir="-1" aria-label="Scroll categories left">
+          <i class="fa-solid fa-chevron-left text-xs"></i>
+        </button>
+
+        <div id="categories" class="no-scrollbar slider-track flex gap-5 overflow-x-auto px-3 py-2 sm:gap-8">
+
+          <a href="#best-sellers" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=250&q=85" alt="Burgers"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Burgers</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=250&q=85" alt="Chicken"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Chicken</p>
+          </a>
+
+          <a href="#best-sellers" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=250&q=85" alt="Fries"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Fries</p>
+          </a>
+
+          <a href="#best-sellers" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=250&q=85" alt="Burgers and wraps"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Wraps</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=250&q=85" alt="Sharing meals"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Boxes & Sharing</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=250&q=85" alt="Wings"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Hot Wings</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=250&q=85" alt="Snacks"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Snacks</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=250&q=85" alt="Pizza"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Sharing Meals</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=250&q=85" alt="Value meals"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Everyday Value</p>
+          </a>
+
+          <a href="#deals" class="category-item min-w-[78px] text-center sm:min-w-[105px]">
+            <div class="category-circle"><img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=250&q=85" alt="Deals"></div>
+            <p class="mt-2 text-[8px] font-black uppercase kfc-text sm:text-[10px]">Special Deals</p>
+          </a>
+
+        </div>
+
+        <button class="absolute -right-1 top-8 z-10 icon-round bg-white/90 text-red-600 shadow sm:-right-3" data-scroll="categories" data-dir="1" aria-label="Scroll categories right">
+          <i class="fa-solid fa-chevron-right text-xs"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- KFC REWARDS -->
+    <section class="promo-bg relative flex min-h-[130px] items-center overflow-hidden rounded-md px-4 py-4 text-white sm:min-h-[205px] sm:px-8">
+      <div class="absolute right-0 top-0 h-full w-[58%] overflow-hidden">
+        <img class="h-full w-full object-cover opacity-90" src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=850&q=90" alt="Chicken bucket">
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"></div>
+      <div class="relative z-10 w-[43%] sm:w-[35%]">
+        <div class="mb-2 inline-flex items-center gap-1 rounded bg-white px-2 py-1 text-[9px] font-black italic text-red-600 sm:text-sm">KFC REWARDS</div>
+        <p class="mb-2 text-[8px] font-bold uppercase sm:text-xs">Your bites. Your rewards.</p>
+        <a href="rewards.html" class="inline-block rounded bg-red-600 px-3 py-1.5 text-[8px] font-black text-white sm:px-5 sm:py-2 sm:text-xs">SIGN UP NOW <i class="fa-solid fa-arrow-right ml-1"></i></a>
+      </div>
+    </section>
+
+    <!-- BEST SELLERS -->
+    <section id="best-sellers">
+      <div class="mb-2 flex items-center justify-between">
+        <h2 class="section-title">Best Sellers</h2>
+        <div class="flex gap-1">
+          <button class="icon-round bg-white text-red-600 shadow" data-scroll="bestTrack" data-dir="-1" aria-label="Previous best sellers">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button class="icon-round bg-white text-red-600 shadow" data-scroll="bestTrack" data-dir="1" aria-label="Next best sellers">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="bestTrack" class="slider-track no-scrollbar flex gap-3 overflow-x-auto pb-2">
+
+        <article class="food-card cursor-pointer overflow-hidden rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="relative flex h-5 justify-center"><span class="absolute -top-2 bg-red-600 px-2 py-1 text-[9px] font-black text-white">RS 320</span></div>
+          <h3 class="h-6 text-center text-[9px] font-black uppercase">Krunch Burger</h3>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[115px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=350&q=90" alt="Krunch burger">
+          </div>
+          <button class="mt-2 w-full rounded-sm bg-red-600 py-2 text-[8px] font-black text-white hover:bg-red-700"
+            data-add data-id="krunch-burger" data-name="Krunch Burger" data-price="320"
+            data-image="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=350&q=90">ADD TO BUCKET</button>
+        </article>
+
+        <article class="food-card cursor-pointer overflow-hidden rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="relative flex h-5 justify-center"><span class="absolute -top-2 bg-red-600 px-2 py-1 text-[9px] font-black text-white">RS 690</span></div>
+          <h3 class="h-6 text-center text-[9px] font-black uppercase">Pickle Burger</h3>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[115px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=350&q=90" alt="Pickle burger">
+          </div>
+          <button class="mt-2 w-full rounded-sm bg-red-600 py-2 text-[8px] font-black text-white hover:bg-red-700"
+            data-add data-id="pickle-burger" data-name="Pickle Burger" data-price="690"
+            data-image="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=350&q=90">ADD TO BUCKET</button>
+        </article>
+
+        <article class="food-card cursor-pointer overflow-hidden rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="relative flex h-5 justify-center"><span class="absolute -top-2 bg-red-600 px-2 py-1 text-[9px] font-black text-white">RS 660</span></div>
+          <h3 class="h-6 text-center text-[9px] font-black uppercase">Doom Burger</h3>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[115px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=350&q=90" alt="Doom burger">
+          </div>
+          <button class="mt-2 w-full rounded-sm bg-red-600 py-2 text-[8px] font-black text-white hover:bg-red-700"
+            data-add data-id="doom-burger" data-name="Doom Burger" data-price="660"
+            data-image="https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=350&q=90">ADD TO BUCKET</button>
+        </article>
+
+        <article class="food-card cursor-pointer overflow-hidden rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="relative flex h-5 justify-center"><span class="absolute -top-2 bg-red-600 px-2 py-1 text-[9px] font-black text-white">RS 650</span></div>
+          <h3 class="h-6 text-center text-[9px] font-black uppercase">Hot Wings Bucket</h3>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[115px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=350&q=90" alt="Hot wings">
+          </div>
+          <button class="mt-2 w-full rounded-sm bg-red-600 py-2 text-[8px] font-black text-white hover:bg-red-700"
+            data-add data-id="hot-wings-bucket" data-name="Hot Wings Bucket" data-price="650"
+            data-image="https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=350&q=90">ADD TO BUCKET</button>
+        </article>
+
+        <article class="food-card cursor-pointer overflow-hidden rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="relative flex h-5 justify-center"><span class="absolute -top-2 bg-red-600 px-2 py-1 text-[9px] font-black text-white">RS 590</span></div>
+          <h3 class="h-6 text-center text-[9px] font-black uppercase">Krunch Combo</h3>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[115px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=350&q=90" alt="Krunch combo">
+          </div>
+          <button class="mt-2 w-full rounded-sm bg-red-600 py-2 text-[8px] font-black text-white hover:bg-red-700"
+            data-add data-id="krunch-combo" data-name="Krunch Combo" data-price="590"
+            data-image="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=350&q=90">ADD TO BUCKET</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- TOP DEALS -->
+    <section id="deals">
+      <h2 class="section-title mb-2">Top Deals</h2>
+
+      <div class="deal-grid grid grid-cols-2 gap-3 sm:grid-cols-4">
+
+        <article class="food-card cursor-pointer rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="flex items-start justify-between">
+            <h3 class="min-h-7 text-[9px] font-black uppercase">Snack Box</h3>
+            <button class="icon-round h-6 w-6 text-gray-700 hover:bg-red-50 hover:text-red-600"
+              data-favorite-id="snack-box" aria-label="Add to favourites" aria-pressed="false">
+              <i class="fa-regular fa-star text-xs"></i>
+            </button>
+          </div>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[120px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=350&q=90" alt="Snack box">
+          </div>
+          <div class="mt-2 flex items-center justify-between rounded-sm bg-red-600 px-2 py-1.5 text-white">
+            <b class="text-[9px]">RS 1,050</b>
+            <button class="text-[9px] font-black" data-add data-id="snack-box" data-name="Snack Box" data-price="1050"
+              data-image="https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=350&q=90">ADD</button>
+          </div>
+        </article>
+
+        <article class="food-card cursor-pointer rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="flex items-start justify-between">
+            <h3 class="min-h-7 text-[9px] font-black uppercase">Doom Burger Combo</h3>
+            <button class="icon-round h-6 w-6 text-gray-700 hover:bg-red-50 hover:text-red-600"
+              data-favorite-id="doom-burger-combo" aria-label="Add to favourites" aria-pressed="false">
+              <i class="fa-regular fa-star text-xs"></i>
+            </button>
+          </div>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[120px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=350&q=90" alt="Burger combo">
+          </div>
+          <div class="mt-2 flex items-center justify-between rounded-sm bg-red-600 px-2 py-1.5 text-white">
+            <b class="text-[9px]">RS 950</b>
+            <button class="text-[9px] font-black" data-add data-id="doom-burger-combo" data-name="Doom Burger Combo" data-price="950"
+              data-image="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=350&q=90">ADD</button>
+          </div>
+        </article>
+
+        <article class="food-card cursor-pointer rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="flex items-start justify-between">
+            <h3 class="min-h-7 text-[9px] font-black uppercase">Family Festivals</h3>
+            <button class="icon-round h-6 w-6 text-gray-700 hover:bg-red-50 hover:text-red-600"
+              data-favorite-id="family-festivals" aria-label="Add to favourites" aria-pressed="false">
+              <i class="fa-regular fa-star text-xs"></i>
+            </button>
+          </div>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[120px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=350&q=90" alt="Family festival meal">
+          </div>
+          <div class="mt-2 flex items-center justify-between rounded-sm bg-red-600 px-2 py-1.5 text-white">
+            <b class="text-[9px]">RS 2,690</b>
+            <button class="text-[9px] font-black" data-add data-id="family-festivals" data-name="Family Festivals" data-price="2690"
+              data-image="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=350&q=90">ADD</button>
+          </div>
+        </article>
+
+        <article class="food-card cursor-pointer rounded-md bg-white p-2 shadow-sm" data-product>
+          <div class="flex items-start justify-between">
+            <h3 class="min-h-7 text-[9px] font-black uppercase">Kentucky Burger Combo</h3>
+            <button class="icon-round h-6 w-6 text-gray-700 hover:bg-red-50 hover:text-red-600"
+              data-favorite-id="kentucky-burger-combo" aria-label="Add to favourites" aria-pressed="false">
+              <i class="fa-regular fa-star text-xs"></i>
+            </button>
+          </div>
+          <div class="flex h-[92px] items-center justify-center overflow-hidden sm:h-[120px]">
+            <img class="food-image h-full w-full object-contain" src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=350&q=90" alt="Kentucky burger combo">
+          </div>
+          <div class="mt-2 flex items-center justify-between rounded-sm bg-red-600 px-2 py-1.5 text-white">
+            <b class="text-[9px]">RS 970</b>
+            <button class="text-[9px] font-black" data-add data-id="kentucky-burger-combo" data-name="Kentucky Burger Combo" data-price="970"
+              data-image="https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=350&q=90">ADD</button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- APP BANNER -->
+    <section class="relative flex min-h-[170px] items-center overflow-hidden rounded-xl border border-red-600 bg-white sm:min-h-[230px]">
+      <div class="app-stripes absolute inset-0 rounded-xl opacity-80"></div>
+
+      <div class="relative z-10 flex h-full w-full items-center justify-between px-4 sm:px-10">
+
+        <div class="flex h-[170px] w-[48%] items-center justify-center sm:h-[230px]">
+          <img
+            class="h-full max-h-full max-w-full object-contain object-center drop-shadow-xl"
+            src="./assets/images/mobile-phone.png"
+            alt="KFC mobile app"
+          >
+        </div>
+
+        <div class="w-[48%] text-center sm:text-right">
+          <h2 class="text-[11px] font-black italic sm:text-xl">
+            YOUR SHORTCUT<br>TO KFC DEALS
+          </h2>
+
+          <a href="#" class="mt-2 inline-block rounded bg-red-600 px-5 py-1.5 text-[8px] font-black text-white sm:px-10 sm:py-2 sm:text-xs">
+            GET THE APP
+          </a>
+
+          <div class="mt-2 flex justify-center gap-2 sm:justify-end">
+            <span class="rounded bg-black px-2 py-1 text-[7px] text-white">
+              <i class="fa-brands fa-apple mr-1"></i>App Store
+            </span>
+
+            <span class="rounded bg-black px-2 py-1 text-[7px] text-white">
+              <i class="fa-brands fa-google-play mr-1"></i>Google Play
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- MITAO BHOOK -->
+    <section id="mitao" class="mitao-bg relative flex min-h-[120px] items-center overflow-hidden rounded-xl text-white sm:min-h-[190px]">
+      <div class="relative z-10 w-[55%] p-3 sm:p-7">
+        <h2 class="text-xl font-black italic leading-none sm:text-4xl">MITAO<br><span class="text-red-500">BHOOK</span></h2>
+        <p class="mt-1 text-[7px] font-bold sm:text-xs">Striving for change<br>one bucket at a time.</p>
+        <a href="#" class="mt-2 inline-block rounded bg-red-600 px-3 py-1 text-[7px] font-black sm:px-5 sm:py-2 sm:text-[10px]">ORDER NOW</a>
+      </div>
+      <div class="absolute right-0 top-0 h-full w-[48%]">
+        <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=600&q=85" alt="Community support">
+      </div>
+      <div class="absolute bottom-2 left-[37%] z-10 text-[8px] font-black sm:text-sm">
+        RS. 50 <span class="block text-[6px] font-normal sm:text-[9px]">from every Value Bucket</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="mt-3 border-t border-gray-200 bg-[#f4f5f7] py-5">
+    <div class="page-wrap mx-auto px-4">
+      <div class="grid grid-cols-2 gap-5 sm:grid-cols-[1.2fr_1fr_1fr_1fr_1fr] sm:gap-7">
+
+        <div class="col-span-2 flex items-center justify-between sm:col-span-1 sm:block">
+          <div class="text-2xl font-black italic kfc-text">KFC</div>
+          <div class="mt-2 flex gap-1">
+            <a href="#" class="icon-round h-6 w-6 border border-gray-500 text-gray-700"><i class="fa-brands fa-facebook-f text-[10px]"></i></a>
+            <a href="#" class="icon-round h-6 w-6 border border-gray-500 text-gray-700"><i class="fa-brands fa-instagram text-[10px]"></i></a>
+            <a href="#" class="icon-round h-6 w-6 border border-gray-500 text-gray-700"><i class="fa-brands fa-youtube text-[10px]"></i></a>
+          </div>
+        </div>
+
+        <div class="space-y-2 text-[8px] font-bold sm:text-[10px]">
+          <a class="block hover:text-red-600" href="#">Store Locator</a>
+          <a class="block hover:text-red-600" href="#">Careers</a>
+          <a class="block hover:text-red-600" href="#">Privacy Policy</a>
+        </div>
+
+        <div class="space-y-2 text-[8px] font-bold sm:text-[10px]">
+          <a class="block hover:text-red-600" href="#">Track Order</a>
+          <a class="block hover:text-red-600" href="#">About Us</a>
+        </div>
+
+        <div class="space-y-2 text-[8px] font-bold sm:text-[10px]">
+          <a class="block hover:text-red-600" href="#mitao">Mitao Bhook</a>
+          <a class="block hover:text-red-600" href="#">Contact Us</a>
+        </div>
+
+        <div class="space-y-2 text-[8px] font-bold sm:text-[10px]">
+          <a class="block hover:text-red-600" href="#">Mitao Bhook - Scholarship</a>
+          <a class="block hover:text-red-600" href="#">Terms & Conditions</a>
+          <div class="mt-2 flex flex-col gap-1">
+            <span class="w-fit rounded bg-black px-2 py-1 text-[7px] text-white"><i class="fa-brands fa-apple mr-1"></i>App Store</span>
+            <span class="w-fit rounded bg-black px-2 py-1 text-[7px] text-white"><i class="fa-brands fa-google-play mr-1"></i>Google Play</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="mt-5 flex justify-between border-t border-gray-300 pt-2 text-[7px] text-gray-600">
+        <span>© 2026 KFC. All rights reserved.</span>
+        <span>Powered by SimpleX Technology Solutions</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/home.js" defer></script>
+
+  <div id="loginModalContainer"></div>
+
+  <script src="./js/login-modal.js"></script>
+  <script src="./js/account-menu.js" defer></script>
+  <script src="./js/favorites.js" defer></script>
+
+</body>
+</html>

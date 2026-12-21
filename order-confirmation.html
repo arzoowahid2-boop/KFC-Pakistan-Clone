@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KFC Pakistan | Order Confirmation</title>
+    <link href="./dist/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="min-h-screen bg-gray-100 font-sans text-gray-900">
+
+    <header class="bg-white shadow-sm">
+        <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+           
+<a href="index.html" class="flex items-center">
+    <span class="text-3xl font-black italic text-red-600">KFC</span>
+</a>
+
+            <a href="index.html" class="text-sm font-bold text-gray-700 hover:text-red-600">
+                HOME
+            </a>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 py-12">
+
+        <section class="rounded-2xl bg-white p-6 text-center shadow-sm sm:p-10">
+
+            <div class="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
+                <i class="fa-solid fa-check text-4xl text-green-600"></i>
+            </div>
+
+            <h1 class="text-3xl font-black">Thank You!</h1>
+            <p class="mt-2 text-gray-600">Your order has been placed successfully.</p>
+
+            <div class="mt-7 rounded-xl bg-gray-50 p-5">
+                <p class="text-sm text-gray-500">Your Order Number</p>
+                <h2 id="confirmationOrderId" class="mt-1 text-2xl font-black text-red-600">
+                    Loading...
+                </h2>
+                <p id="confirmationDate" class="mt-2 text-sm text-gray-500"></p>
+            </div>
+
+            <div class="mt-8 text-left">
+                <h3 class="mb-4 text-lg font-black">Order Details</h3>
+
+                <div class="space-y-3 text-sm">
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Customer</span>
+                        <strong id="confirmationName" class="text-right">-</strong>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Phone</span>
+                        <strong id="confirmationPhone" class="text-right">-</strong>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Order Type</span>
+                        <strong id="confirmationType" class="text-right">-</strong>
+                    </div>
+
+                    <div id="confirmationAddressRow" class="hidden justify-between gap-4">
+                        <span class="text-gray-500">Delivery Address</span>
+                        <strong id="confirmationAddress" class="max-w-[65%] text-right">-</strong>
+                    </div>
+
+                    <div class="flex justify-between gap-4">
+                        <span class="text-gray-500">Payment Method</span>
+                        <strong id="confirmationPayment" class="text-right">-</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 border-t pt-6 text-left">
+                <h3 class="mb-4 text-lg font-black">Items Ordered</h3>
+                <div id="confirmationItems" class="space-y-4"></div>
+            </div>
+
+            <div class="mt-6 space-y-3 border-t pt-6 text-sm">
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Subtotal</span>
+                    <strong id="confirmationSubtotal">Rs. 0</strong>
+                </div>
+
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Delivery Charges</span>
+                    <strong id="confirmationDelivery">Rs. 0</strong>
+                </div>
+
+                <div class="flex justify-between">
+                    <span class="text-gray-500">Donation</span>
+                    <strong id="confirmationDonation">Rs. 0</strong>
+                </div>
+
+                <div class="flex justify-between border-t pt-4 text-lg">
+                    <strong>Total Paid / Payable</strong>
+                    <strong id="confirmationTotal" class="text-red-600">Rs. 0</strong>
+                </div>
+            </div>
+
+            <p id="confirmationStatus" class="mt-6 rounded-lg bg-green-50 p-3 text-sm font-bold text-green-700">
+                Order Placed
+            </p>
+
+            <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                <a href="menu.html"
+                   class="rounded-lg bg-red-600 px-7 py-3 text-sm font-black text-white hover:bg-red-700">
+                    ORDER AGAIN
+                </a>
+
+                <a href="index.html"
+                   class="rounded-lg border border-gray-300 px-7 py-3 text-sm font-black hover:bg-gray-50">
+                    BACK TO HOME
+                </a>
+            </div>
+
+        </section>
+    </main>
+
+    
+    <script src="./js/order-confirmation.js"></script>
+</body>
+</html>
