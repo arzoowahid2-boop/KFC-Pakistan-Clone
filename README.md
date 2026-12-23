@@ -95,7 +95,7 @@ JS project/
 └── README.md
 ```
 
-**Note:** The `.env` file must be created locally inside the backend folder. It should never be uploaded to GitHub.
+
 
 ## Installation and Setup
 
